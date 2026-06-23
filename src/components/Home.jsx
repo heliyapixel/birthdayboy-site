@@ -1,13 +1,14 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
+import wallpaper from "../image.jpeg";
 
 function Home() {
     const [visibleCount, setVisibleCount] = useState(1)
     const navigate = useNavigate()
     const sentences = [
-    "Hi John Doe",
-    "I have something to show you:)"
+    "سلام پسره",
+    "بیا یچی نشونت بدم:)"
   ]
 
   const handleClick = () => {
@@ -17,26 +18,32 @@ function Home() {
       navigate('/pictures')
     }
   }
-  return (
-    <div 
-      className="flex flex-col min-h-screen  cursor-pointer w-full items-center justify-center over-flow-clip" 
-      onClick={handleClick}
-    >
-      <div className="w-[90%] max-w-[400px] px-8">
-        {sentences.slice(0, visibleCount).map((sentence, index) => (
-          <motion.p
-            key={index}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2 }}
-            className="text-4xl font-bold text-customBlue drop-shadow-lg"
-          >
-            {sentence}
-          </motion.p>
-        ))}
-      </div>
+return (
+  <div
+    className="flex flex-col min-h-screen cursor-pointer w-full items-center justify-center overflow-hidden"
+    onClick={handleClick}
+    style={{
+      backgroundImage: `url(${wallpaper})`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundRepeat: "no-repeat",
+    }}
+  >
+    <div className="w-[90%] max-w-[400px] px-8">
+      {sentences.slice(0, visibleCount).map((sentence, index) => (
+        <motion.p
+          key={index}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2 }}
+          className="text-4xl font-bold text-customBlue drop-shadow-lg"
+        >
+          {sentence}
+        </motion.p>
+      ))}
     </div>
-  )
+  </div>
+)
 }
 
 export default Home

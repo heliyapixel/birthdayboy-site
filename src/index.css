@@ -7,21 +7,22 @@
   padding: 0;
   box-sizing: border-box;
   scroll-behavior: smooth;
-  
 }
 
 body {
   margin: 0;
-  background-image: url('./assets/bg.jpg');
-  background-size: cover; 
-  background-repeat: no-repeat; 
-  background-attachment: fixed; 
-  background-position: center; 
-  width: 100dvw;
-  /* overflow: hidden; */
+  /* این خط عالی است، فقط مطمئن شوید فایل در پوشه public هست */
+  background-image: url('/image.jpeg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0b0b0b; /* رنگ جایگزین اگر عکس لود نشد */
 }
+
 svg {
   max-width: 100%;
   max-height: 100%;
 }
-
